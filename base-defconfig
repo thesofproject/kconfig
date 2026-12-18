@@ -158,6 +158,12 @@ CONFIG_ACPI_FAN=m
 CONFIG_INTEL_IOMMU_SVM=y
 CONFIG_IRQ_REMAP=y
 
+# vfio-pci: an unused discrete GPU without a driver (e.g. with nomodeset)
+# is kept in D0 by the PCI core. Binding it to vfio-pci lets it runtime
+# suspend to D3cold, which also keeps the fans quiet on some laptops.
+CONFIG_VFIO=m
+CONFIG_VFIO_PCI=m
+
 # Buttons and LEDs
 CONFIG_THINKPAD_ACPI=m
 CONFIG_THINKPAD_ACPI_ALSA_SUPPORT=y
